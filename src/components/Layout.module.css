@@ -1,0 +1,75 @@
+.layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.header {
+    border-bottom: 1px solid var(--color-border);
+    background: rgba(9, 9, 11, 0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.headerContainer {
+    height: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-text-main);
+}
+
+.logo {
+    color: var(--color-primary);
+}
+
+.brandName {
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.025em;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.navLink {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color var(--transition-fast);
+}
+
+.navLink:hover {
+    color: var(--color-text-main);
+}
+
+.main {
+    flex: 1;
+    padding: 2rem 0;
+}
+
+.footer {
+    border-top: 1px solid var(--color-border);
+    padding: 1.5rem 0;
+    background: var(--color-bg-surface);
+}
+
+.footerContainer {
+    text-align: center;
+}
+
+.copyright {
+    color: var(--color-text-dim);
+    font-size: 0.85rem;
+}

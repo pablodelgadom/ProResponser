@@ -1,0 +1,178 @@
+import React, { useState } from 'react';
+import { Send, Zap } from 'lucide-react';
+import { Button } from '../../components/Button';
+import { Input, TextArea } from '../../components/Input';
+import { Select } from '../../components/Select';
+import { Card } from '../../components/Card';
+import { ResponseDisplay } from './ResponseDisplay';
+import { generateResponse, type GenerateOptions } from '../../services/aiService';
+import styles from './GeneratorForm.module.css';
+
+export const GeneratorForm: React.FC = () => {
+    const [formData, setFormData] = useState<GenerateOptions>({
+        businessType: '',
+        channel: 'Email',
+        message: '',
+        goal: 'Resolver duda',
+        tone: 'Profesional',
+        length: 'Media',
+        templateType: '',
+        language: 'Español'
+    });
+
+    const [isGenerating, setIsGenerating] = useState(false);
+    const [response, setResponse] = useState<string | null>(null);
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({ ...prev, [name]: value }));
+    };
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!formData.message || !formData.businessType) return;
+
+        setIsGenerating(true);
+        try {
+            const res = await generateResponse(formData);
+            setResponse(res);
+        } catch (error) {
+            console.error(error);
+        } finally {
+            setIsGenerating(false);
+        }
+    };
+
+    return (
+        <div className={styles.container}>
+            <Card className={styles.formCard}>
+                <div className={styles.header}>
+                    <div className={styles.iconWrapper}>
+                        <Zap className={styles.headerIcon} size={24} />
+                    </div>
+                    <h2 className={styles.title}>Generate Professional Response</h2>
+                    <p className={styles.subtitle}>Fill in the details to get an expert-level reply.</p>
+                </div>
+
+                <form onSubmit={handleSubmit} className={styles.form}>
+                    <div className={styles.grid}>
+                        <Input
+                            name="businessType"
+                            label="Business Type"
+                            placeholder="e.g. Freelancer, Agency, Support..."
+                            value={formData.businessType}
+                            onChange={handleChange}
+                            required
+                        />
+                        <Select
+                            name="language"
+                            label="Language"
+                            options={[
+                                { label: 'Español', value: 'Español' },
+                                { label: 'English', value: 'English' },
+                                { label: 'Deutsch', value: 'Deutsch' },
+                                { label: 'Français', value: 'Français' }
+                            ]}
+                            value={formData.language}
+                            onChange={handleChange}
+                        />
+                    </div>
+
+                    <div className={styles.grid}>
+                        <Select
+                            name="channel"
+                            label="Channel"
+                            options={[
+                                { label: 'Email', value: 'Email' },
+                                { label: 'WhatsApp', value: 'WhatsApp' },
+                                { label: 'LinkedIn', value: 'LinkedIn' },
+                                { label: 'Web Message', value: 'Mensaje web' }
+                            ]}
+                            value={formData.channel}
+                            onChange={handleChange}
+                        />
+                    </div>
+
+                    <TextArea
+                        name="message"
+                        label="Client's Message"
+                        placeholder="Paste the client's message here..."
+                        value={formData.message}
+                        onChange={handleChange}
+                        required
+                        rows={5}
+                    />
+
+                    <div className={styles.grid}>
+                        <Select
+                            name="goal"
+                            label="Goal"
+                            options={[
+                                { label: 'Close Sale', value: 'Cerrar venta' },
+                                { label: 'Calm Client', value: 'Calmar cliente' },
+                                { label: 'Answer Question', value: 'Resolver duda' },
+                                { label: 'Reject Request', value: 'Rechazar petición' },
+                                { label: 'Follow Up', value: 'Seguimiento' }
+                            ]}
+                            value={formData.goal}
+                            onChange={handleChange}
+                        />
+                        <Select
+                            name="tone"
+                            label="Tone"
+                            options={[
+                                { label: 'Very Professional', value: 'Muy profesional' },
+                                { label: 'Friendly / Close', value: 'Cercano' },
+                                { label: 'Sales / Commercial', value: 'Comercial' },
+                                { label: 'Firm but Polite', value: 'Firme pero educado' }
+                            ]}
+                            value={formData.tone}
+                            onChange={handleChange}
+                        />
+                    </div>
+
+                    <div className={styles.grid}>
+                        <Select
+                            name="length"
+                            label="Length"
+                            options={[
+                                { label: 'Short', value: 'Muy corta' },
+                                { label: 'Medium', value: 'Media' },
+                                { label: 'Detailed', value: 'Detallada' }
+                            ]}
+                            value={formData.length}
+                            onChange={handleChange}
+                        />
+                        <Select
+                            name="templateType"
+                            label="Template (Optional)"
+                            placeholder="None"
+                            options={[
+                                { label: 'Sales Pitch', value: 'Venta' },
+                                { label: 'Complaint Handling', value: 'Queja' },
+                                { label: 'Budget Proposal', value: 'Presupuesto' },
+                                { label: 'Payment Reminder', value: 'Cobro' }
+                            ]}
+                            value={formData.templateType}
+                            onChange={handleChange}
+                        />
+                    </div>
+
+                    <div className={styles.actions}>
+                        <Button
+                            type="submit"
+                            size="lg"
+                            className={styles.submitBtn}
+                            isLoading={isGenerating}
+                            rightIcon={<Send size={18} />}
+                        >
+                            Generate Response
+                        </Button>
+                    </div>
+                </form>
+            </Card>
+
+            {response && <ResponseDisplay content={response} context={formData} />}
+        </div>
+    );
+};
