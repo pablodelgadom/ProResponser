@@ -71,6 +71,17 @@ export const translations = {
         // Common
         loading: "Loading...",
         error_generic: "Something went wrong.",
+
+        // Footer
+        footer_terms: "Terms & Conditions",
+        footer_privacy: "Privacy Policy",
+        footer_copyright: "© 2026 ProResponser AI. Professional B2B Communication.",
+
+        // Legal
+        legal_terms_title: "Terms & Conditions",
+        legal_privacy_title: "Privacy Policy",
+        legal_last_updated: "Last updated: January 2026",
+        legal_placeholder: "This is a generic placeholder legal document. For a real product, you should consult with a lawyer.",
     },
     es: {
         // Navigation
@@ -144,6 +155,17 @@ export const translations = {
         // Common
         loading: "Cargando...",
         error_generic: "Algo salió mal.",
+
+        // Footer
+        footer_terms: "Términos y Condiciones",
+        footer_privacy: "Política de Privacidad",
+        footer_copyright: "© 2026 ProResponser AI. Comunicación B2B Profesional.",
+
+        // Legal
+        legal_terms_title: "Términos y Condiciones",
+        legal_privacy_title: "Política de Privacidad",
+        legal_last_updated: "Última actualización: Enero 2026",
+        legal_placeholder: "Este es un documento legal genérico de ejemplo. Para un producto real, deberías consultar con un abogado.",
     }
 };
 

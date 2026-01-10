@@ -78,7 +78,11 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             </main>
             <footer className={styles.footer}>
                 <div className={`container ${styles.footerContainer}`}>
-                    <p className={styles.copyright}>© 2026 ProResponser AI. Professional B2B Communication.</p>
+                    <div className={styles.footerLinks}>
+                        <Link to="/terms">{t('footer_terms')}</Link>
+                        <Link to="/privacy">{t('footer_privacy')}</Link>
+                    </div>
+                    <p className={styles.copyright}>{t('footer_copyright')}</p>
                 </div>
             </footer>
         </div>
