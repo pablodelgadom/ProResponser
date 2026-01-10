@@ -89,7 +89,7 @@ export const GeneratorForm: React.FC = () => {
                         <Input
                             name="businessType"
                             label={t('gen_label_business')}
-                            placeholder={t('gen_placeholder_message')}
+                            placeholder={t('gen_label_business')}
                             value={formData.businessType}
                             onChange={handleChange}
                             required
@@ -138,11 +138,11 @@ export const GeneratorForm: React.FC = () => {
                             name="goal"
                             label={t('gen_label_goal')}
                             options={[
-                                { label: 'Close Sale', value: 'Cerrar venta' },
-                                { label: 'Calm Client', value: 'Calmar cliente' },
-                                { label: 'Answer Question', value: 'Resolver duda' },
-                                { label: 'Reject Request', value: 'Rechazar petición' },
-                                { label: 'Follow Up', value: 'Seguimiento' }
+                                { label: t('opt_goal_sale'), value: 'Cerrar venta' },
+                                { label: t('opt_goal_calm'), value: 'Calmar cliente' },
+                                { label: t('opt_goal_answer'), value: 'Resolver duda' },
+                                { label: t('opt_goal_reject'), value: 'Rechazar petición' },
+                                { label: t('opt_goal_followup'), value: 'Seguimiento' }
                             ]}
                             value={formData.goal}
                             onChange={handleChange}
@@ -151,10 +151,10 @@ export const GeneratorForm: React.FC = () => {
                             name="tone"
                             label={t('gen_label_tone')}
                             options={[
-                                { label: 'Very Professional', value: 'Muy profesional' },
-                                { label: 'Friendly / Close', value: 'Cercano', disabled: !isPremium },
-                                { label: 'Sales / Commercial', value: 'Comercial', disabled: !isPremium },
-                                { label: 'Firm but Polite', value: 'Firme pero educado', disabled: !isPremium }
+                                { label: t('opt_tone_prof'), value: 'Muy profesional' },
+                                { label: t('opt_tone_friendly'), value: 'Cercano', disabled: !isPremium },
+                                { label: t('opt_tone_sales'), value: 'Comercial', disabled: !isPremium },
+                                { label: t('opt_tone_firm'), value: 'Firme pero educado', disabled: !isPremium }
                             ]}
                             value={formData.tone}
                             onChange={handleChange}
@@ -166,22 +166,22 @@ export const GeneratorForm: React.FC = () => {
                             name="length"
                             label={t('gen_label_length')}
                             options={[
-                                { label: 'Short', value: 'Muy corta' },
-                                { label: 'Medium', value: 'Media', disabled: !isPremium },
-                                { label: 'Detailed', value: 'Detallada', disabled: !isPremium }
+                                { label: t('opt_len_short'), value: 'Muy corta' },
+                                { label: t('opt_len_medium'), value: 'Media', disabled: !isPremium },
+                                { label: t('opt_len_detail'), value: 'Detallada', disabled: !isPremium }
                             ]}
                             value={formData.length}
                             onChange={handleChange}
                         />
                         <Select
                             name="templateType"
-                            label="Template (Optional)"
+                            label={t('gen_label_template')}
                             placeholder="None"
                             options={[
-                                { label: 'Sales Pitch', value: 'Venta', disabled: !isPremium },
-                                { label: 'Complaint Handling', value: 'Queja' },
-                                { label: 'Budget Proposal', value: 'Presupuesto', disabled: !isPremium },
-                                { label: 'Payment Reminder', value: 'Cobro' }
+                                { label: t('opt_temp_sales'), value: 'Venta', disabled: !isPremium },
+                                { label: t('opt_temp_complaint'), value: 'Queja' },
+                                { label: t('opt_temp_budget'), value: 'Presupuesto', disabled: !isPremium },
+                                { label: t('opt_temp_payment'), value: 'Cobro' }
                             ]}
                             value={formData.templateType}
                             onChange={handleChange}

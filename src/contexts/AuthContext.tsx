@@ -101,7 +101,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             }
         });
 
-        return () => subscription.unsubscribe();
+        // SAFETY TIMEOUT: Force app to load if Supabase hangs (e.g. network issues/bad init)
+        const safetyTimeout = setTimeout(() => {
+            setLoading((currentLoading) => {
+                if (currentLoading) {
+                    console.warn('AuthContext: Loading timed out, forcing render.');
+                    return false;
+                }
+                return currentLoading;
+            });
+        }, 3000);
+
+        return () => {
+            subscription.unsubscribe();
+            clearTimeout(safetyTimeout);
+        };
     }, []);
 
     const signInWithGoogle = async () => {

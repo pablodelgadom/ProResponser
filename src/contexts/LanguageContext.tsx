@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { translations, Language, TranslationKey } from '../i18n/translations';
+import { translations } from '../i18n/translations';
+import type { Language, TranslationKey } from '../i18n/translations';
 import { useAuth } from './AuthContext';
 import { supabase } from '../services/supabaseClient';
 
