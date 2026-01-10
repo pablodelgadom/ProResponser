@@ -10,7 +10,7 @@ import styles from './GeneratorForm.module.css';
 import { useAuth } from '../../contexts/AuthContext';
 
 export const GeneratorForm: React.FC = () => {
-    const { isPremium } = useAuth();
+    const { isPremium, profile, user } = useAuth();
     const [formData, setFormData] = useState<GenerateOptions>({
         businessType: '',
         channel: 'Email',
@@ -25,6 +25,17 @@ export const GeneratorForm: React.FC = () => {
     const [isGenerating, setIsGenerating] = useState(false);
     const [response, setResponse] = useState<string | null>(null);
 
+    React.useEffect(() => {
+        if (profile) {
+            setFormData(prev => ({
+                ...prev,
+                businessType: profile.default_business_type || prev.businessType,
+                tone: profile.default_tone || prev.tone,
+                language: profile.default_language || prev.language
+            }));
+        }
+    }, [profile]);
+
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
         const { name, value } = e.target;
         setFormData(prev => ({ ...prev, [name]: value }));
@@ -38,6 +49,21 @@ export const GeneratorForm: React.FC = () => {
         try {
             const res = await generateResponse(formData);
             setResponse(res);
+
+            if (user) {
+                const { supabase } = await import('../../services/supabaseClient');
+                if (supabase) {
+                    await supabase.from('responses').insert({
+                        user_id: user.id,
+                        original_message: formData.message,
+                        generated_response: res,
+                        business_type: formData.businessType,
+                        channel: formData.channel,
+                        goal: formData.goal,
+                        tone: formData.tone
+                    });
+                }
+            }
         } catch (error) {
             console.error(error);
         } finally {

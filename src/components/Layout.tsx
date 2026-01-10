@@ -9,7 +9,7 @@ interface LayoutProps {
 
 import { useAuth } from '../contexts/AuthContext';
 import { Button } from './Button';
-import { LogOut, Zap } from 'lucide-react';
+import { LogOut, Zap, Settings } from 'lucide-react';
 
 export const Header: React.FC = () => {
     const { user, isPremium, signOut } = useAuth();
@@ -24,6 +24,7 @@ export const Header: React.FC = () => {
                 </div>
                 <nav className={styles.nav}>
                     <button onClick={() => navigate('/')} className={styles.navLink} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>Generator</button>
+                    {user && <button onClick={() => navigate('/history')} className={styles.navLink} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>History</button>}
                     {!isPremium && <button onClick={() => navigate('/pricing')} className={styles.navLink} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>Pricing</button>}
 
                     {user ? (
@@ -33,7 +34,13 @@ export const Header: React.FC = () => {
                                     Get Pro
                                 </Button>
                             )}
-                            <span style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>{user.email}</span>
+                            <button
+                                onClick={() => navigate('/settings')}
+                                title="Settings"
+                                style={{ background: 'none', border: 'none', color: 'var(--color-text-muted)', cursor: 'pointer', padding: '0.25rem' }}
+                            >
+                                <Settings size={20} />
+                            </button>
                             <Button variant="ghost" size="sm" onClick={signOut} leftIcon={<LogOut size={16} />}>
                                 Logout
                             </Button>

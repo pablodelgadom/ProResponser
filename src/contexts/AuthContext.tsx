@@ -7,6 +7,9 @@ interface Profile {
     email: string;
     business_name?: string;
     full_name?: string;
+    default_business_type?: string;
+    default_tone?: string;
+    default_language?: string;
 }
 
 interface Subscription {
