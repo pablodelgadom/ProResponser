@@ -4,6 +4,7 @@ import styles from './Input.module.css'; // Reusing generic input styles
 interface Option {
     label: string;
     value: string;
+    disabled?: boolean;
 }
 
 interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
@@ -35,9 +36,9 @@ export const Select: React.FC<SelectProps> = ({
                     className={`${styles.input} ${error ? styles.hasError : ''}`}
                     {...props}
                 >
-                    {placeholder && <option value="" disabled selected>{placeholder}</option>}
+                    {placeholder && <option value="" disabled>{placeholder}</option>}
                     {options.map((opt) => (
-                        <option key={opt.value} value={opt.value}>
+                        <option key={opt.value} value={opt.value} disabled={opt.disabled}>
                             {opt.label}
                         </option>
                     ))}

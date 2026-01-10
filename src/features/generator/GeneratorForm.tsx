@@ -7,8 +7,10 @@ import { Card } from '../../components/Card';
 import { ResponseDisplay } from './ResponseDisplay';
 import { generateResponse, type GenerateOptions } from '../../services/aiService';
 import styles from './GeneratorForm.module.css';
+import { useAuth } from '../../contexts/AuthContext';
 
 export const GeneratorForm: React.FC = () => {
+    const { isPremium } = useAuth();
     const [formData, setFormData] = useState<GenerateOptions>({
         businessType: '',
         channel: 'Email',
@@ -119,12 +121,12 @@ export const GeneratorForm: React.FC = () => {
                         />
                         <Select
                             name="tone"
-                            label="Tone"
+                            label={isPremium ? "Tone" : "Tone (Upgrade for more)"}
                             options={[
                                 { label: 'Very Professional', value: 'Muy profesional' },
-                                { label: 'Friendly / Close', value: 'Cercano' },
-                                { label: 'Sales / Commercial', value: 'Comercial' },
-                                { label: 'Firm but Polite', value: 'Firme pero educado' }
+                                { label: 'Friendly / Close', value: 'Cercano', disabled: !isPremium },
+                                { label: 'Sales / Commercial', value: 'Comercial', disabled: !isPremium },
+                                { label: 'Firm but Polite', value: 'Firme pero educado', disabled: !isPremium }
                             ]}
                             value={formData.tone}
                             onChange={handleChange}
@@ -134,11 +136,11 @@ export const GeneratorForm: React.FC = () => {
                     <div className={styles.grid}>
                         <Select
                             name="length"
-                            label="Length"
+                            label={isPremium ? "Length" : "Length (Upgrade for more)"}
                             options={[
                                 { label: 'Short', value: 'Muy corta' },
-                                { label: 'Medium', value: 'Media' },
-                                { label: 'Detailed', value: 'Detallada' }
+                                { label: 'Medium', value: 'Media', disabled: !isPremium },
+                                { label: 'Detailed', value: 'Detallada', disabled: !isPremium }
                             ]}
                             value={formData.length}
                             onChange={handleChange}
@@ -148,9 +150,9 @@ export const GeneratorForm: React.FC = () => {
                             label="Template (Optional)"
                             placeholder="None"
                             options={[
-                                { label: 'Sales Pitch', value: 'Venta' },
+                                { label: 'Sales Pitch', value: 'Venta', disabled: !isPremium },
                                 { label: 'Complaint Handling', value: 'Queja' },
-                                { label: 'Budget Proposal', value: 'Presupuesto' },
+                                { label: 'Budget Proposal', value: 'Presupuesto', disabled: !isPremium },
                                 { label: 'Payment Reminder', value: 'Cobro' }
                             ]}
                             value={formData.templateType}

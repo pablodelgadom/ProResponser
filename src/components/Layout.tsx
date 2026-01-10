@@ -1,6 +1,7 @@
 import React from 'react';
 import { Layers } from 'lucide-react';
 import styles from './Layout.module.css';
+import { useNavigate } from 'react-router-dom';
 
 interface LayoutProps {
     children: React.ReactNode;
@@ -8,33 +9,44 @@ interface LayoutProps {
 
 import { useAuth } from '../contexts/AuthContext';
 import { Button } from './Button';
-import { LogIn, LogOut } from 'lucide-react';
+import { LogOut, Zap } from 'lucide-react';
 
 export const Header: React.FC = () => {
-    const { user, signInWithGoogle, signOut } = useAuth();
+    const { user, isPremium, signOut } = useAuth();
+    const navigate = useNavigate();
 
     return (
         <header className={styles.header}>
             <div className={`container ${styles.headerContainer}`}>
-                <div className={styles.brand}>
+                <div className={styles.brand} onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
                     <Layers className={styles.logo} size={28} />
                     <span className={styles.brandName}>ProResponser</span>
                 </div>
                 <nav className={styles.nav}>
-                    <a href="#" className={styles.navLink}>Generator</a>
-                    {user && <a href="#" className={styles.navLink}>History</a>}
+                    <button onClick={() => navigate('/')} className={styles.navLink} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>Generator</button>
+                    {!isPremium && <button onClick={() => navigate('/pricing')} className={styles.navLink} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>Pricing</button>}
 
                     {user ? (
                         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                            {!isPremium && (
+                                <Button variant="primary" size="sm" onClick={() => navigate('/pricing')} leftIcon={<Zap size={16} />}>
+                                    Get Pro
+                                </Button>
+                            )}
                             <span style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>{user.email}</span>
                             <Button variant="ghost" size="sm" onClick={signOut} leftIcon={<LogOut size={16} />}>
                                 Logout
                             </Button>
                         </div>
                     ) : (
-                        <Button variant="secondary" size="sm" onClick={signInWithGoogle} leftIcon={<LogIn size={16} />}>
-                            Sign In
-                        </Button>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                            <Button variant="ghost" size="sm" onClick={() => navigate('/login')}>
+                                Sign In
+                            </Button>
+                            <Button variant="primary" size="sm" onClick={() => navigate('/register')}>
+                                Get Started
+                            </Button>
+                        </div>
                     )}
                 </nav>
             </div>
