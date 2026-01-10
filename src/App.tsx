@@ -2,7 +2,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { GeneratorForm } from './features/generator/GeneratorForm';
 import { LoginForm, RegisterForm } from './features/auth/AuthForms';
-import { PricingPage, HistoryPage, ProfileSettings, PaymentSuccess, PaymentCancel } from './pages';
+import { PricingPage, HistoryPage, ProfileSettings, PaymentSuccess, PaymentCancel, TermsPage, PrivacyPage } from './pages';
 import { LanguageProvider } from './contexts/LanguageContext';
 import './index.css';
 
