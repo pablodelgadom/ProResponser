@@ -8,19 +8,21 @@ import './index.css';
 
 function App() {
   return (
-    <Layout>
-      <Routes>
-        <Route path="/login" element={<LoginForm />} />
-        <Route path="/register" element={<RegisterForm />} />
-        <Route path="/" element={<GeneratorForm />} />
-        <Route path="/pricing" element={<PricingPage />} />
-        <Route path="/history" element={<HistoryPage />} />
-        <Route path="/settings" element={<ProfileSettings />} />
-        <Route path="/payment-success" element={<PaymentSuccess />} />
-        <Route path="/payment-cancel" element={<PaymentCancel />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </Layout>
+    <LanguageProvider>
+      <Layout>
+        <Routes>
+          <Route path="/login" element={<LoginForm />} />
+          <Route path="/register" element={<RegisterForm />} />
+          <Route path="/" element={<GeneratorForm />} />
+          <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/history" element={<HistoryPage />} />
+          <Route path="/settings" element={<ProfileSettings />} />
+          <Route path="/payment-success" element={<PaymentSuccess />} />
+          <Route path="/payment-cancel" element={<PaymentCancel />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Layout>
+    </LanguageProvider>
   );
 }
 
