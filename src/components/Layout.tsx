@@ -1,84 +1,86 @@
 import React from 'react';
-import { Layers } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Settings, History, Layers, LogOut } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
+import { useLanguage } from '../contexts/LanguageContext';
+import { Button } from './Button';
 import styles from './Layout.module.css';
-import { useNavigate } from 'react-router-dom';
 
 interface LayoutProps {
     children: React.ReactNode;
 }
 
-import { useAuth } from '../contexts/AuthContext';
-import { Button } from './Button';
-import { LogOut, Zap, Settings } from 'lucide-react';
-
-export const Header: React.FC = () => {
-    const { user, isPremium, signOut } = useAuth();
+export const Layout: React.FC<LayoutProps> = ({ children }) => {
+    const { user, signOut, isPremium } = useAuth();
+    const { t } = useLanguage();
     const navigate = useNavigate();
 
-    return (
-        <header className={styles.header}>
-            <div className={`container ${styles.headerContainer}`}>
-                <div className={styles.brand} onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
-                    <Layers className={styles.logo} size={28} />
-                    <span className={styles.brandName}>ProResponser</span>
-                </div>
-                <nav className={styles.nav}>
-                    <button onClick={() => navigate('/')} className={styles.navLink} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>Generator</button>
-                    {user && <button onClick={() => navigate('/history')} className={styles.navLink} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>History</button>}
-                    {!isPremium && <button onClick={() => navigate('/pricing')} className={styles.navLink} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>Pricing</button>}
+    const handleSignOut = async () => {
+        await signOut();
+        navigate('/login');
+    };
 
-                    {user ? (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                            {!isPremium && (
-                                <Button variant="primary" size="sm" onClick={() => navigate('/pricing')} leftIcon={<Zap size={16} />}>
-                                    Get Pro
-                                </Button>
-                            )}
-                            <button
-                                onClick={() => navigate('/settings')}
-                                title="Settings"
-                                style={{ background: 'none', border: 'none', color: 'var(--color-text-muted)', cursor: 'pointer', padding: '0.25rem' }}
-                            >
-                                <Settings size={20} />
-                            </button>
-                            <Button variant="ghost" size="sm" onClick={signOut} leftIcon={<LogOut size={16} />}>
-                                Logout
-                            </Button>
-                        </div>
-                    ) : (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                            <Button variant="ghost" size="sm" onClick={() => navigate('/login')}>
-                                Sign In
-                            </Button>
-                            <Button variant="primary" size="sm" onClick={() => navigate('/register')}>
-                                Get Started
-                            </Button>
-                        </div>
-                    )}
-                </nav>
-            </div>
-        </header>
-    );
-};
-
-export const Footer: React.FC = () => {
-    return (
-        <footer className={styles.footer}>
-            <div className={`container ${styles.footerContainer}`}>
-                <p className={styles.copyright}>© 2026 ProResponser AI. Professional B2B Communication.</p>
-            </div>
-        </footer>
-    );
-};
-
-export const Layout: React.FC<LayoutProps> = ({ children }) => {
     return (
         <div className={styles.layout}>
-            <Header />
+            <header className={styles.header}>
+                <div className={`container ${styles.headerContainer}`}>
+                    <Link to="/" className={styles.brand} style={{ textDecoration: 'none', color: 'inherit', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <Layers className={styles.logo} size={28} />
+                        <span className={styles.brandName}>ProResponser</span>
+                    </Link>
+                    <nav className={styles.nav}>
+                        {user ? (
+                            <>
+                                <Link to="/" className={styles.navLink}>{t('nav_generator')}</Link>
+                                <Link to="/history" className={styles.navLink} title={t('nav_history')}>
+                                    <History size={20} />
+                                </Link>
+                                {!isPremium && (
+                                    <Link to="/pricing" className={styles.navLink}>{t('nav_pricing')}</Link>
+                                )}
+                                <Link to="/settings" className={styles.navLink} title={t('nav_settings')}>
+                                    <Settings size={20} />
+                                </Link>
+                                {!isPremium && (
+                                    <Button
+                                        size="sm"
+                                        variant="primary"
+                                        onClick={() => navigate('/pricing')}
+                                    >
+                                        {t('nav_get_pro')}
+                                    </Button>
+                                )}
+                                <Button
+                                    size="sm"
+                                    variant="ghost"
+                                    onClick={handleSignOut}
+                                    leftIcon={<LogOut size={16} />}
+                                >
+                                    {t('nav_logout')}
+                                </Button>
+                            </>
+                        ) : (
+                            <>
+                                <Link to="/login" className={styles.navLink}>{t('nav_signin')}</Link>
+                                <Button
+                                    size="sm"
+                                    onClick={() => navigate('/register')}
+                                >
+                                    {t('nav_start')}
+                                </Button>
+                            </>
+                        )}
+                    </nav>
+                </div>
+            </header>
             <main className={styles.main}>
                 {children}
             </main>
-            <Footer />
+            <footer className={styles.footer}>
+                <div className={`container ${styles.footerContainer}`}>
+                    <p className={styles.copyright}>© 2026 ProResponser AI. Professional B2B Communication.</p>
+                </div>
+            </footer>
         </div>
     );
 };

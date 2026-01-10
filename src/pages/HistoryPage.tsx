@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from '../services/supabaseClient';
 import { useAuth } from '../contexts/AuthContext';
+import { useLanguage } from '../contexts/LanguageContext';
 import { Card } from '../components/Card';
 import { Button } from '../components/Button';
-import { Copy, Clock, MessageSquare, ArrowRight } from 'lucide-react';
+import { Copy, Clock, MessageSquare } from 'lucide-react';
 import styles from './HistoryPage.module.css';
 
 interface ResponseRecord {
@@ -17,6 +18,7 @@ interface ResponseRecord {
 
 export const HistoryPage: React.FC = () => {
     const { user } = useAuth();
+    const { t } = useLanguage();
     const [history, setHistory] = useState<ResponseRecord[]>([]);
     const [loading, setLoading] = useState(true);
 
@@ -44,23 +46,23 @@ export const HistoryPage: React.FC = () => {
     };
 
     if (loading) {
-        return <div className={styles.loading}>Loading history...</div>;
+        return <div className={styles.loading}>{t('loading')}</div>;
     }
 
     return (
         <div className={styles.container}>
             <div className={styles.header}>
-                <h1 className={styles.title}>Response History</h1>
-                <p className={styles.subtitle}>Your past generated responses</p>
+                <h1 className={styles.title}>{t('hist_title')}</h1>
+                <p className={styles.subtitle}>{t('nav_history')}</p>
             </div>
 
             {history.length === 0 ? (
                 <div className={styles.emptyState}>
                     <MessageSquare size={48} className={styles.emptyIcon} />
-                    <h3>No history yet</h3>
-                    <p>Generate your first response to see it here.</p>
+                    <h3>{t('hist_empty')}</h3>
+                    <p>{t('hist_empty_desc')}</p>
                     <Button onClick={() => window.location.href = '/'}>
-                        Go to Generator
+                        {t('nav_generator')}
                     </Button>
                 </div>
             ) : (
@@ -80,7 +82,7 @@ export const HistoryPage: React.FC = () => {
 
                             <div className={styles.content}>
                                 <p className={styles.originalMessage}>
-                                    <strong>Client Message:</strong> {record.original_message?.substring(0, 80)}...
+                                    <strong>{t('gen_label_message')}:</strong> {record.original_message?.substring(0, 80)}...
                                 </p>
                             </div>
 
@@ -91,7 +93,7 @@ export const HistoryPage: React.FC = () => {
                                     leftIcon={<Copy size={16} />}
                                     onClick={() => copyToClipboard(record.generated_response)}
                                 >
-                                    Copy Response
+                                    {t('gen_btn_copy')}
                                 </Button>
                             </div>
                         </Card>

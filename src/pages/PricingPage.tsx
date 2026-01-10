@@ -3,6 +3,7 @@ import { Check, X, Zap } from 'lucide-react';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { useAuth } from '../contexts/AuthContext';
+import { useLanguage } from '../contexts/LanguageContext';
 import { redirectToCheckout } from '../services/stripeService';
 import styles from './PricingPage.module.css';
 
@@ -10,6 +11,7 @@ const STRIPE_PRICE_ID = import.meta.env.VITE_STRIPE_PRICE_ID;
 
 export const PricingPage: React.FC = () => {
     const { isPremium } = useAuth();
+    const { t } = useLanguage();
     const [loading, setLoading] = useState(false);
 
     const handleSubscribe = async () => {
@@ -28,15 +30,15 @@ export const PricingPage: React.FC = () => {
     return (
         <div className={styles.container}>
             <div className={styles.header}>
-                <h1 className={styles.title}>Simple, Transparent Pricing</h1>
-                <p className={styles.subtitle}>Choose the plan that fits your business needs.</p>
+                <h1 className={styles.title}>{t('price_title')}</h1>
+                <p className={styles.subtitle}>{t('price_subtitle')}</p>
             </div>
 
             <div className={styles.grid}>
                 {/* Free Plan */}
                 <Card className={styles.planCard}>
                     <div className={styles.planHeader}>
-                        <h3 className={styles.planName}>Starter</h3>
+                        <h3 className={styles.planName}>{t('price_free_title')}</h3>
                         <div className={styles.price}>
                             <span className={styles.currency}>€</span>
                             <span className={styles.amount}>0</span>
@@ -55,7 +57,7 @@ export const PricingPage: React.FC = () => {
                         </div>
                         <div className={styles.featureItem}>
                             <X size={18} className={styles.crossIcon} />
-                            <span className={styles.disabledFeature}>Response History</span>
+                            <span className={styles.disabledFeature}>{t('nav_history')}</span>
                         </div>
                         <div className={styles.featureItem}>
                             <X size={18} className={styles.crossIcon} />
@@ -67,7 +69,7 @@ export const PricingPage: React.FC = () => {
                         fullWidth
                         disabled={!isPremium}
                     >
-                        {!isPremium ? 'Current Plan' : 'Downgrade'}
+                        {!isPremium ? t('price_btn_current') : 'Downgrade'}
                     </Button>
                 </Card>
 
@@ -75,7 +77,7 @@ export const PricingPage: React.FC = () => {
                 <Card className={`${styles.planCard} ${styles.proCard}`}>
                     <div className={styles.popularTag}>Most Popular</div>
                     <div className={styles.planHeader}>
-                        <h3 className={styles.planName}>Professional</h3>
+                        <h3 className={styles.planName}>{t('price_pro_title')}</h3>
                         <div className={styles.price}>
                             <span className={styles.currency}>€</span>
                             <span className={styles.amount}>19</span>
@@ -108,7 +110,7 @@ export const PricingPage: React.FC = () => {
                         disabled={isPremium || loading}
                         leftIcon={!isPremium ? <Zap size={18} /> : undefined}
                     >
-                        {loading ? 'Processing...' : (isPremium ? 'Active Plan' : 'Upgrade to Pro')}
+                        {loading ? t('price_btn_processing') : (isPremium ? 'Active Plan' : t('price_btn_upgrade'))}
                     </Button>
                 </Card>
             </div>

@@ -8,9 +8,11 @@ import { ResponseDisplay } from './ResponseDisplay';
 import { generateResponse, type GenerateOptions } from '../../services/aiService';
 import styles from './GeneratorForm.module.css';
 import { useAuth } from '../../contexts/AuthContext';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export const GeneratorForm: React.FC = () => {
     const { isPremium, profile, user } = useAuth();
+    const { t } = useLanguage();
     const [formData, setFormData] = useState<GenerateOptions>({
         businessType: '',
         channel: 'Email',
@@ -78,23 +80,23 @@ export const GeneratorForm: React.FC = () => {
                     <div className={styles.iconWrapper}>
                         <Zap className={styles.headerIcon} size={24} />
                     </div>
-                    <h2 className={styles.title}>Generate Professional Response</h2>
-                    <p className={styles.subtitle}>Fill in the details to get an expert-level reply.</p>
+                    <h2 className={styles.title}>{t('gen_title')}</h2>
+                    <p className={styles.subtitle}>{t('gen_subtitle')}</p>
                 </div>
 
                 <form onSubmit={handleSubmit} className={styles.form}>
                     <div className={styles.grid}>
                         <Input
                             name="businessType"
-                            label="Business Type"
-                            placeholder="e.g. Freelancer, Agency, Support..."
+                            label={t('gen_label_business')}
+                            placeholder={t('gen_placeholder_message')}
                             value={formData.businessType}
                             onChange={handleChange}
                             required
                         />
                         <Select
                             name="language"
-                            label="Language"
+                            label={t('gen_label_language')}
                             options={[
                                 { label: 'Español', value: 'Español' },
                                 { label: 'English', value: 'English' },
@@ -109,7 +111,7 @@ export const GeneratorForm: React.FC = () => {
                     <div className={styles.grid}>
                         <Select
                             name="channel"
-                            label="Channel"
+                            label={t('gen_label_channel')}
                             options={[
                                 { label: 'Email', value: 'Email' },
                                 { label: 'WhatsApp', value: 'WhatsApp' },
@@ -123,8 +125,8 @@ export const GeneratorForm: React.FC = () => {
 
                     <TextArea
                         name="message"
-                        label="Client's Message"
-                        placeholder="Paste the client's message here..."
+                        label={t('gen_label_message')}
+                        placeholder={t('gen_placeholder_message')}
                         value={formData.message}
                         onChange={handleChange}
                         required
@@ -134,7 +136,7 @@ export const GeneratorForm: React.FC = () => {
                     <div className={styles.grid}>
                         <Select
                             name="goal"
-                            label="Goal"
+                            label={t('gen_label_goal')}
                             options={[
                                 { label: 'Close Sale', value: 'Cerrar venta' },
                                 { label: 'Calm Client', value: 'Calmar cliente' },
@@ -147,7 +149,7 @@ export const GeneratorForm: React.FC = () => {
                         />
                         <Select
                             name="tone"
-                            label={isPremium ? "Tone" : "Tone (Upgrade for more)"}
+                            label={t('gen_label_tone')}
                             options={[
                                 { label: 'Very Professional', value: 'Muy profesional' },
                                 { label: 'Friendly / Close', value: 'Cercano', disabled: !isPremium },
@@ -162,7 +164,7 @@ export const GeneratorForm: React.FC = () => {
                     <div className={styles.grid}>
                         <Select
                             name="length"
-                            label={isPremium ? "Length" : "Length (Upgrade for more)"}
+                            label={t('gen_label_length')}
                             options={[
                                 { label: 'Short', value: 'Muy corta' },
                                 { label: 'Medium', value: 'Media', disabled: !isPremium },
@@ -194,7 +196,7 @@ export const GeneratorForm: React.FC = () => {
                             isLoading={isGenerating}
                             rightIcon={<Send size={18} />}
                         >
-                            Generate Response
+                            {t('gen_btn_generate')}
                         </Button>
                     </div>
                 </form>
